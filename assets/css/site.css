@@ -1,14 +1,15 @@
 /* ==========================================================================
    KATERINA — portfolio stylesheet
    Rebuilt from the Cargo site design for GitHub Pages.
-   Fonts: Cargo's Diatype / Monument Grotesk are licensed to Cargo only,
-   so free Google Fonts stand in. Change them here in one place.
+   Fonts: Geist (title) and Geist Mono (headings) from Google Fonts;
+   Helvetica for text, which visitors' devices already have (Windows and
+   Android show Arial instead). Change them here in one place.
    ========================================================================== */
 
 :root {
-	--font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
-	--font-title: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
-	--font-heading: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+	--font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--font-title: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--font-heading: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
 	--swatch-1: #404040;
 	--swatch-2: #525252;
