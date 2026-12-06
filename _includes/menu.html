@@ -1,0 +1,17 @@
+{%- comment -%}
+  The site menu, shared by every page (desktop and phone).
+  Edit the links in _data/menu.yml (in Pages CMS: "Menu").
+{%- endcomment -%}
+{%- assign menu = site.data.menu -%}
+<h1 class="site-title"><a href="{{ '/' | relative_url }}">{{ menu.site_title }}</a></h1>&nbsp;
+{%- for group in menu.groups %}
+{%- include page-url.html ref=group.page %}
+<h2><a href="{{ page_url }}"{% if page.url == page_url_raw %} class="active" aria-current="page"{% endif %}>{{ group.heading }}</a></h2>
+<span class="caption">{% if group.italic %}<i>{% endif %}
+{%- for link in group.links %}
+{%- include page-url.html ref=link.page %}
+<a href="{{ page_url }}"{% if page.url == page_url_raw %} class="active" aria-current="page"{% endif %}>{{ link.label }}</a>{% unless forloop.last %}<br>{% endunless %}
+{%- endfor %}
+{% if group.italic %}</i>{% endif %}</span><br>
+{%- endfor %}
+<h2>{% for link in menu.bottom_links %}{% include page-url.html ref=link.page %}<a href="{{ page_url }}"{% if page.url == page_url_raw %} class="active" aria-current="page"{% endif %}>{{ link.label }}</a>{% unless forloop.last %} / {% endunless %}{% endfor %}</h2>

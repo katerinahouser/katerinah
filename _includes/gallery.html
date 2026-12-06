@@ -1,0 +1,13 @@
+{%- assign g = include.gallery -%}
+{%- assign gap = g.gap | default: 2 -%}
+{%- assign mgap = g.mobile_gap | default: gap -%}
+{%- case g.layout -%}
+{%- when "columns" -%}{%- assign kind = "columns" -%}
+{%- when "grid" -%}{%- assign kind = "grid" -%}
+{%- else -%}{%- assign kind = "justify" -%}
+{%- endcase -%}
+<div class="gallery {{ kind }}" style="--gap:{{ gap }}rem;--mgap:{{ mgap }}rem;--cols:{{ g.columns | default: 2 }}"{% if kind == "justify" %} data-row-height="{{ g.row_height | default: 40 | divided_by: 100.0 }}"{% endif %}>
+{%- for item in g.items -%}
+{% include figure.html item=item title=include.title %}
+{%- endfor -%}
+</div>

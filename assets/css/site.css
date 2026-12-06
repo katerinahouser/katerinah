@@ -164,13 +164,6 @@ figure.media figcaption {
 	margin-top: 0;
 }
 
-figure.standalone {
-	width: 100%;
-	max-width: 100%;
-}
-
-figure.standalone.bio-photo { width: 40%; }
-
 /* Like Cargo, images and galleries sit inline in the text flow, so the
    line break that follows them does not add an empty line. */
 figure.standalone,
@@ -180,22 +173,37 @@ figure.standalone,
 	width: 100%;
 }
 
+/* A single image's width is set per image (the "Width" field). */
+figure.standalone { width: var(--w, 100%); }
+
+/* Text edited in Pages CMS is saved as paragraphs: keep Cargo's spacing,
+   where only line breaks and empty lines add space. */
+.bodycopy p,
+figcaption p { margin: 0; }
+.bodycopy p:empty::before { content: "\00a0"; }
+
 .zoomable { cursor: zoom-in; }
 
-.video-embed {
+/* Embedded videos and sketches (the "Embed" section). */
+.bodycopy iframe {
 	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 16 / 9;
+	max-width: 100%;
 	border: 0;
 }
 
-/* Justified rows: images in a row share one height. */
+/* Justified rows: images in a row share one height. The script groups
+   the images into rows; until it runs they simply wrap. */
 .gallery.justify {
 	display: flex;
 	flex-direction: column;
 	gap: var(--gap);
 }
+.gallery.justify:not(.is-laid-out) {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+.gallery.justify:not(.is-laid-out) > figure { flex: 1 1 30%; min-width: 0; }
 .justify-row {
 	display: flex;
 	gap: var(--gap);
@@ -328,8 +336,10 @@ figure.standalone,
 	.gallery.columns, .gallery.grid { grid-template-columns: 1fr; gap: var(--mgap); }
 	/* On phones, show column items in their original order. */
 	.gallery.columns .col { display: contents; }
-	figure.standalone { width: 100% !important; }
-	figure.bio-photo { width: 70% !important; }
+	/* Narrow images get wider on phones: 40% becomes 70%, 60% or more is full width. */
+	figure.standalone { width: min(100%, calc(var(--w, 100%) * 1.75)); }
+	.gallery.justify:not(.is-laid-out) { flex-direction: column; }
+	.gallery.justify > figure { width: 100%; }
 
 	.bodycopy div[style*="width: 600px"] { width: 100% !important; }
 }

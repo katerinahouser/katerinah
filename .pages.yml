@@ -1,0 +1,241 @@
+# Pages CMS settings: what you can edit at https://app.pagescms.org
+# Docs: https://pagescms.org/docs/
+
+media:
+  - name: images
+    label: Images
+    input: assets/images
+    output: /assets/images
+    extensions: [jpg, jpeg, png, webp, gif, mp4]
+    rename: safe
+  - name: files
+    label: Files
+    input: assets/files
+    output: /assets/files
+    categories: [document]
+    rename: safe
+
+components:
+  page_link:
+    type: reference
+    options:
+      collection: pages
+      label: '{title}'
+      search: title
+
+content:
+  - name: pages
+    label: Pages
+    icon: File01
+    type: collection
+    path: _portfolio
+    filename: '{primary}.md'
+    create:
+      label: New page
+    view:
+      fields: [title]
+      primary: title
+      sort: [title]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: The page name in the browser tab. The page address comes from the title when you create the page (for example "New Work" becomes /new-work/).
+      - name: sections
+        label: Sections
+        description: The page, from top to bottom. Drag sections to reorder them.
+        type: block
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {_block}'
+        blocks:
+          - name: text
+            label: Text
+            fields:
+              - name: body
+                label: Text
+                type: rich-text
+                description: Body text. Use Heading 2 for section titles like "Project Overview". Press Shift+Enter for a line break, Enter twice for an empty line.
+                options:
+                  format: html
+                  media: false
+          - name: caption
+            label: Caption (small text)
+            fields:
+              - name: body
+                label: Caption
+                type: rich-text
+                description: Smaller grey text, used for artwork details (artists, title, year, materials, size) and photo credits.
+                options:
+                  format: html
+                  media: false
+          - name: image
+            label: Image
+            fields:
+              - name: image
+                label: Image or video
+                type: image
+                required: true
+              - name: caption
+                label: Caption
+                type: rich-text
+                options:
+                  format: html
+                  media: false
+              - name: width
+                label: Width (%)
+                type: number
+                default: 100
+                description: How wide the image is, as a percentage of the page column. 100 fills it.
+                options:
+                  min: 10
+                  max: 100
+              - name: link
+                label: Link to page
+                component: page_link
+                description: Optional. Clicking the image opens this page instead of enlarging the image.
+              - name: zoom
+                label: Click to enlarge
+                type: boolean
+                default: true
+          - name: gallery
+            label: Gallery
+            fields:
+              - name: layout
+                label: Layout
+                type: select
+                default: rows
+                options:
+                  values:
+                    - { value: rows, label: 'Rows: images in a row share one height (Cargo "Justify")' }
+                    - { value: columns, label: 'Columns: images stack in columns (Cargo "Columnized")' }
+                    - { value: grid, label: 'Grid: equal columns, left to right (Cargo "Grid")' }
+              - name: row_height
+                label: Row height (%)
+                type: number
+                default: 40
+                description: For Rows. Target row height as a percentage of the window height. Bigger means fewer, larger images per row.
+                options:
+                  min: 10
+                  max: 100
+              - name: columns
+                label: Number of columns
+                type: number
+                default: 2
+                description: For Columns and Grid.
+                options:
+                  min: 1
+                  max: 6
+              - name: gap
+                label: Space between images
+                type: number
+                default: 2
+                description: In text-size units. 2 is about two letters wide; 3 is wider.
+                options:
+                  min: 0
+                  max: 10
+              - name: mobile_gap
+                label: Space between images on phones
+                type: number
+                default: 1
+                options:
+                  min: 0
+                  max: 10
+              - name: items
+                label: Images
+                description: Drag to reorder.
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{index}. {image}'
+                fields:
+                  - name: image
+                    label: Image or video
+                    type: image
+                    required: true
+                  - name: caption
+                    label: Caption
+                    type: rich-text
+                    options:
+                      format: html
+                      media: false
+                  - name: link
+                    label: Link to page
+                    component: page_link
+                    description: Optional. Clicking the image opens this page.
+                  - name: new_row_after
+                    label: Start a new row after this image
+                    type: boolean
+                    description: For Rows only.
+          - name: embed
+            label: Embed (video or sketch)
+            fields:
+              - name: code
+                label: Embed code
+                type: code
+                description: Paste the embed code from YouTube (Share → Embed) or another site.
+                options:
+                  format: html
+
+  - name: menu
+    label: Menu
+    icon: Menu01
+    type: file
+    path: _data/menu.yml
+    operations:
+      delete: false
+    fields:
+      - name: site_title
+        label: Site title
+        type: string
+      - name: groups
+        label: Menu groups
+        description: Each group has a heading (like "works") and a list of links under it.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{heading}'
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: page
+            label: Heading links to
+            component: page_link
+          - name: italic
+            label: Italic links
+            type: boolean
+          - name: links
+            label: Links
+            description: Drag to reorder.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: label
+                label: Text
+                type: string
+              - name: page
+                label: Page
+                component: page_link
+      - name: bottom_links
+        label: Bottom links
+        description: The line at the bottom of the menu, such as bio / cv / contact.
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Text
+            type: string
+          - name: page
+            label: Page
+            component: page_link

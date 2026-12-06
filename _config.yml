@@ -1,0 +1,23 @@
+# Site settings. The address prefix (baseurl) is filled in automatically when
+# GitHub builds the site, so it works at github.io/katerinah/ and at katerinah.com.
+title: KATERINA
+description: artist, maker, weaver
+google_analytics: G-7TDRRNRLS5
+
+collections:
+  portfolio:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      type: portfolio
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

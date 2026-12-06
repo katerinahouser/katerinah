@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.home or page.title == nil %}{% assign doc_title = site.title %}{% else %}{% assign doc_title = page.title | append: " | " | append: site.title %}{% endif %}
+<title>{{ doc_title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ doc_title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:image" content="{{ '/assets/social-preview.jpg' | relative_url }}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@500..800&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- if site.google_analytics %}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.google_analytics }}');
+</script>
+{%- endif %}
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</head>
+<body>
+<header class="mobile-header">
+  <h1 class="site-title"><a href="{{ '/' | relative_url }}">{{ site.data.menu.site_title }}</a></h1>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 8l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+  </button>
+</header>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<div class="bodycopy">
+{% include menu.html %}
+</div>
+</nav>
+<main class="page-content">
+<div class="bodycopy">
+{{ content }}
+</div>
+</main>
+</body>
+</html>

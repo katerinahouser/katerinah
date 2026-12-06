@@ -1,0 +1,7 @@
+{%- comment -%}
+  Turns a page reference such as "_portfolio/the-job-search.md" into its
+  address. Sets page_url (with the site prefix) and page_url_raw ("/the-job-search/").
+{%- endcomment -%}
+{%- assign page_slug = include.ref | split: "/" | last | replace: ".md", "" -%}
+{%- assign page_url_raw = "/" | append: page_slug | append: "/" -%}
+{%- assign page_url = page_url_raw | relative_url -%}

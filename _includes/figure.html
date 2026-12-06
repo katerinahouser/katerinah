@@ -1,0 +1,20 @@
+{%- comment -%}
+  One image or video. Sizes and the smaller phone version come from
+  _data/images.json, which tools/prepare_images.py writes when the site builds.
+{%- endcomment -%}
+{%- assign it = include.item -%}
+{%- assign info = site.data.images[it.image] -%}
+{%- assign ext = it.image | split: "." | last | downcase -%}
+{%- assign alt = it.caption | strip_html | strip | normalize_whitespace -%}
+{%- if alt == "" or alt == nil -%}{%- assign alt = include.title -%}{%- endif -%}
+{%- capture media -%}
+{%- if ext == "mp4" or ext == "webm" or ext == "mov" -%}
+<video src="{{ it.image | relative_url }}" playsinline muted loop autoplay{% if info %} width="{{ info.w }}" height="{{ info.h }}"{% endif %} aria-label="{{ alt | escape }}"></video>
+{%- else -%}
+<img src="{{ it.image | relative_url }}"{% if info.small %} srcset="{{ info.small | relative_url }} 1000w, {{ it.image | relative_url }} {{ info.w }}w" sizes="(max-width: 768px) 100vw, 70vw"{% endif %}{% if info %} width="{{ info.w }}" height="{{ info.h }}"{% endif %} alt="{{ alt | escape }}" loading="lazy" decoding="async"{% unless it.link or it.zoom == false %} class="zoomable" data-full="{{ it.image | relative_url }}"{% endunless %}>
+{%- endif -%}
+{%- endcapture -%}
+<figure class="media{% if include.standalone %} standalone{% endif %}"{% if info %} data-ar="{{ info.w | times: 1.0 | divided_by: info.h }}"{% endif %}{% if include.standalone and it.width and it.width < 100 %} style="--w:{{ it.width }}%"{% endif %}{% if it.new_row_after %} data-row-end{% endif %}>
+{%- if it.link -%}{%- include page-url.html ref=it.link -%}<a class="media-link" href="{{ page_url }}">{{ media }}</a>{%- else -%}{{ media }}{%- endif -%}
+{%- if it.caption and it.caption != "" -%}<figcaption class="caption">{{ it.caption }}</figcaption>{%- endif -%}
+</figure>

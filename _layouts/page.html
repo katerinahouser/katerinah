@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{%- comment -%}
+  A portfolio page: its sections, in order. The home page shows the sections
+  of the "works" page.
+{%- endcomment -%}
+{%- assign source = page -%}
+{%- if page.home -%}{%- assign source = site.portfolio | where: "slug", "works" | first -%}{%- endif -%}
+{%- for s in source.sections -%}
+{%- case s._block -%}
+{%- when "text" -%}{{ s.body }}
+{%- when "caption" -%}<span class="caption">{{ s.body }}</span>
+{%- when "embed" -%}{{ s.code }}
+{%- when "image" -%}{% include figure.html item=s standalone=true title=source.title %}
+{%- when "gallery" -%}{% include gallery.html gallery=s title=source.title %}
+{%- endcase -%}
+{%- endfor -%}

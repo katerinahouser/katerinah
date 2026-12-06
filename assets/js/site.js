@@ -10,16 +10,47 @@
 		});
 	}
 
-	// ----- Justified galleries -----
-	// Same rule Cargo uses: pick the row split whose row heights come closest to
-	// the target height (the gallery's row-height, as a % of the window height).
-	function layoutJustify(gallery) {
-		var figs = Array.prototype.slice.call(gallery.querySelectorAll('figure[data-ar]'));
+	// ----- Galleries -----
+	// "rows" galleries: like Cargo, pick the row split whose row heights come
+	// closest to the target height (row height, as a % of the window height).
+	// "columns" galleries: each image goes into the shortest column.
+	// On phones both show one image per line, in order.
+	var phone = window.matchMedia('(max-width: 768px)');
+
+	function ratio(fig) {
+		var ar = parseFloat(fig.getAttribute('data-ar'));
+		if (ar) return ar;
+		var m = fig.querySelector('img, video');
+		var w = m && (m.naturalWidth || m.videoWidth), h = m && (m.naturalHeight || m.videoHeight);
+		return w && h ? w / h : 0;
+	}
+
+	function watchUnknown(gallery, figs) {
+		figs.forEach(function (fig) {
+			if (ratio(fig)) return;
+			var m = fig.querySelector('img, video');
+			if (!m || m._watched) return;
+			m._watched = true;
+			if (m.tagName === 'IMG') m.loading = 'eager';
+			m.addEventListener(m.tagName === 'IMG' ? 'load' : 'loadedmetadata', function () {
+				fig.setAttribute('data-ar', ratio(fig));
+				layout(gallery);
+			});
+		});
+	}
+
+	function flatten(gallery, figs) {
+		gallery.innerHTML = '';
+		figs.forEach(function (f) { f.style.flex = ''; gallery.appendChild(f); });
+		gallery.classList.remove('is-laid-out');
+	}
+
+	function layoutRows(gallery, figs) {
 		var width = gallery.clientWidth;
-		if (!figs.length || !width) return;
+		if (!width) return;
 		var target = parseFloat(gallery.getAttribute('data-row-height')) * window.innerHeight;
 		var gap = parseFloat(getComputedStyle(gallery).rowGap) || 0;
-		var ars = figs.map(function (f) { return parseFloat(f.getAttribute('data-ar')); });
+		var ars = figs.map(function (f) { return ratio(f) || 1.5; });
 		var n = figs.length, best = [0], prev = [0];
 		for (var j = 1; j <= n; j++) {
 			best[j] = Infinity;
@@ -34,27 +65,55 @@
 		}
 		var cuts = [];
 		for (var k = n; k > 0; k = prev[k]) cuts.unshift([prev[k], k]);
-		var frag = document.createDocumentFragment();
+		gallery.innerHTML = '';
 		cuts.forEach(function (c) {
 			var row = document.createElement('div');
 			row.className = 'justify-row';
-			figs.slice(c[0], c[1]).forEach(function (f) { row.appendChild(f); });
-			frag.appendChild(row);
+			for (var x = c[0]; x < c[1]; x++) {
+				figs[x].style.flex = (ars[x] * 1000).toFixed(1) + ' 1 0';
+				row.appendChild(figs[x]);
+			}
+			gallery.appendChild(row);
 		});
+		gallery.classList.add('is-laid-out');
+	}
+
+	function layoutColumns(gallery, figs) {
+		var n = parseInt(getComputedStyle(gallery).getPropertyValue('--cols'), 10) || 2;
+		var cols = [], heights = [];
 		gallery.innerHTML = '';
-		gallery.appendChild(frag);
+		for (var c = 0; c < n; c++) {
+			cols.push(document.createElement('div'));
+			cols[c].className = 'col';
+			gallery.appendChild(cols[c]);
+			heights.push(0);
+		}
+		figs.forEach(function (f) {
+			var c = heights.indexOf(Math.min.apply(null, heights));
+			cols[c].appendChild(f);
+			heights[c] += 1 / (ratio(f) || 1);
+		});
+		gallery.classList.add('is-laid-out');
 	}
-	var galleries = document.querySelectorAll('.gallery.justify');
-	function layoutAll() {
-		if (window.matchMedia('(max-width: 768px)').matches) return; // stacked on phones
-		Array.prototype.forEach.call(galleries, layoutJustify);
+
+	function layout(gallery) {
+		var figs = gallery._figs;
+		if (phone.matches) { flatten(gallery, figs); return; }
+		if (gallery.classList.contains('justify')) layoutRows(gallery, figs);
+		else layoutColumns(gallery, figs);
 	}
+
+	var galleries = Array.prototype.slice.call(document.querySelectorAll('.gallery.justify, .gallery.columns'));
+	galleries.forEach(function (g) {
+		g._figs = Array.prototype.slice.call(g.querySelectorAll('figure'));
+		watchUnknown(g, g._figs);
+		layout(g);
+	});
 	if (galleries.length) {
-		layoutAll();
 		var timer;
 		window.addEventListener('resize', function () {
 			clearTimeout(timer);
-			timer = setTimeout(layoutAll, 150);
+			timer = setTimeout(function () { galleries.forEach(layout); }, 150);
 		});
 	}
 

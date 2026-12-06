@@ -1,0 +1,59 @@
+site_title: KATERINA
+groups:
+- heading: works
+  page: _portfolio/works.md
+  italic: true
+  links:
+  - label: the job search
+    page: _portfolio/the-job-search.md
+  - label: nintendo ds mii
+    page: _portfolio/nintendo-ds-mii.md
+  - label: home
+    page: _portfolio/home.md
+  - label: is perception really all that we have?
+    page: _portfolio/is-perception-really-all-that-we-have.md
+  - label: shapes & stuff
+    page: _portfolio/shapes-stuff.md
+  - label: adaptation + environment
+    page: _portfolio/adaptation-environment.md
+  - label: loominosity
+    page: _portfolio/loominosity.md
+  - label: such an honor, it is
+    page: _portfolio/such-an-honor-it-is.md
+  - label: sir? i like her very much
+    page: _portfolio/sir-i-like-her-very-much.md
+  - label: what a beautiful place... to be with friends
+    page: _portfolio/what-a-beautiful-place-to-be-with-friends.md
+  - label: dobby has no master. dobby is a free loom!
+    page: _portfolio/dobby-has-no-master-dobby-is-a-free-loom.md
+  - label: now that history is to repeat itself
+    page: _portfolio/now-that-history-is-to-repeat-itself.md
+  - label: untitled
+    page: _portfolio/untitled.md
+  - label: the jacquard loom, analytical engine, and a woman in stem
+    page: _portfolio/the-jacquard-loom-analytical-engine-and-a-woman-in-stem.md
+  - label: go weave, girl!
+    page: _portfolio/go-weave-girl.md
+  - label: my other computer is a loom
+    page: _portfolio/my-other-computer-is-a-loom.md
+  - label: mother
+    page: _portfolio/mother.md
+  - label: large landscape
+    page: _portfolio/large-landscape.md
+- heading: exhibitions
+  page: _portfolio/exhibitions.md
+  italic: false
+  links:
+  - label: atlas expo 2026
+    page: _portfolio/atlas-expo-2026.md
+  - label: five more minutes
+    page: _portfolio/five-more-minutes.md
+  - label: 'site x arcosanti: body / architecture / landscape'
+    page: _portfolio/site-x-arcosanti-body-architecture-landscape.md
+bottom_links:
+- label: bio
+  page: _portfolio/bio.md
+- label: cv
+  page: _portfolio/cv.md
+- label: contact
+  page: _portfolio/contact.md
