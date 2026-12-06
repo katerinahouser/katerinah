@@ -10,6 +10,54 @@
 		});
 	}
 
+	// ----- Justified galleries -----
+	// Same rule Cargo uses: pick the row split whose row heights come closest to
+	// the target height (the gallery's row-height, as a % of the window height).
+	function layoutJustify(gallery) {
+		var figs = Array.prototype.slice.call(gallery.querySelectorAll('figure[data-ar]'));
+		var width = gallery.clientWidth;
+		if (!figs.length || !width) return;
+		var target = parseFloat(gallery.getAttribute('data-row-height')) * window.innerHeight;
+		var gap = parseFloat(getComputedStyle(gallery).rowGap) || 0;
+		var ars = figs.map(function (f) { return parseFloat(f.getAttribute('data-ar')); });
+		var n = figs.length, best = [0], prev = [0];
+		for (var j = 1; j <= n; j++) {
+			best[j] = Infinity;
+			var sum = 0;
+			for (var i = j - 1; i >= 0; i--) {
+				if (i < j - 1 && figs[i].hasAttribute('data-row-end')) break;
+				sum += ars[i];
+				var h = (width - gap * (j - i - 1)) / sum;
+				var cost = best[i] + Math.pow(target / h - 1, 2);
+				if (cost < best[j]) { best[j] = cost; prev[j] = i; }
+			}
+		}
+		var cuts = [];
+		for (var k = n; k > 0; k = prev[k]) cuts.unshift([prev[k], k]);
+		var frag = document.createDocumentFragment();
+		cuts.forEach(function (c) {
+			var row = document.createElement('div');
+			row.className = 'justify-row';
+			figs.slice(c[0], c[1]).forEach(function (f) { row.appendChild(f); });
+			frag.appendChild(row);
+		});
+		gallery.innerHTML = '';
+		gallery.appendChild(frag);
+	}
+	var galleries = document.querySelectorAll('.gallery.justify');
+	function layoutAll() {
+		if (window.matchMedia('(max-width: 768px)').matches) return; // stacked on phones
+		Array.prototype.forEach.call(galleries, layoutJustify);
+	}
+	if (galleries.length) {
+		layoutAll();
+		var timer;
+		window.addEventListener('resize', function () {
+			clearTimeout(timer);
+			timer = setTimeout(layoutAll, 150);
+		});
+	}
+
 	// ----- Lightbox -----
 	var images = Array.prototype.slice.call(document.querySelectorAll('img.zoomable'));
 	if (!images.length) return;
