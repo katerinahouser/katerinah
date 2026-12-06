@@ -15,12 +15,12 @@ Plain HTML, CSS and a little JavaScript: no build step.
 
 ## Publish on GitHub Pages
 
-1. Create a repository on GitHub. Name it `<your-username>.github.io` so the site
-   lives at the root of that address.
-2. Upload these files (or `git push` them) to the `main` branch.
-3. In the repository, go to **Settings → Pages** and set **Source** to
+Repository: https://github.com/katerinahouser/katerinah
+
+1. Push these files to the `main` branch.
+2. In the repository, go to **Settings → Pages** and set **Source** to
    *Deploy from a branch*, branch `main`, folder `/ (root)`.
-4. After a minute the site is live at `https://<your-username>.github.io/`.
+3. After a minute the site is live at https://katerinahouser.github.io/katerinah/
 
 ## Keep the katerinah.com domain
 
@@ -28,7 +28,7 @@ Plain HTML, CSS and a little JavaScript: no build step.
 2. At your domain's DNS settings (Cargo, if you bought the domain through them), replace
    the existing records with:
    - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` record for `www`: `<your-username>.github.io`
+   - `CNAME` record for `www`: `katerinahouser.github.io`
 3. When the DNS check passes, tick **Enforce HTTPS**.
 
 ## Editing
