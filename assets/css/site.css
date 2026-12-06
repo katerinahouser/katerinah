@@ -169,6 +169,8 @@ figure.standalone {
 	max-width: 100%;
 }
 
+figure.standalone.bio-photo { width: 40%; }
+
 /* Like Cargo, images and galleries sit inline in the text flow, so the
    line break that follows them does not add an empty line. */
 figure.standalone,
@@ -248,11 +250,16 @@ figure.standalone,
 	background: none;
 	border: 0;
 	padding: 1rem;
-	font: inherit;
-	font-size: 3rem;
-	line-height: 1;
 	color: var(--swatch-2);
 	cursor: pointer;
+}
+.lightbox button svg {
+	display: block;
+	width: 2.6rem;
+	height: 2.6rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
 }
 .lightbox button:hover { color: var(--hover); }
 .lightbox .lb-close { top: 0.5rem; right: 1rem; }
@@ -322,6 +329,7 @@ figure.standalone,
 	/* On phones, show column items in their original order. */
 	.gallery.columns .col { display: contents; }
 	figure.standalone { width: 100% !important; }
+	figure.bio-photo { width: 70% !important; }
 
 	.bodycopy div[style*="width: 600px"] { width: 100% !important; }
 }

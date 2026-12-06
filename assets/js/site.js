@@ -69,9 +69,9 @@
 	box.setAttribute('aria-modal', 'true');
 	box.innerHTML =
 		'<img alt="">' +
-		'<button class="lb-close" type="button" aria-label="Close">&times;</button>' +
-		'<button class="lb-prev" type="button" aria-label="Previous image">&larr;</button>' +
-		'<button class="lb-next" type="button" aria-label="Next image">&rarr;</button>';
+		'<button class="lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
+		'<button class="lb-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>' +
+		'<button class="lb-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>';
 	document.body.appendChild(box);
 
 	var big = box.querySelector('img');
